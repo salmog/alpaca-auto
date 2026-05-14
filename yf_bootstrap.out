@@ -1,0 +1,56 @@
+nohup: ignoring input
+2026-04-29 08:10:42,068 INFO     ======================================================================
+2026-04-29 08:10:42,068 INFO     YF DAILY UPDATE — 2026-04-29 08:10 UTC
+2026-04-29 08:10:42,068 INFO     ======================================================================
+2026-04-29 08:10:42,073 INFO     Tickers: 1629  (incl VIX)
+2026-04-29 08:10:42,131 INFO     
+── 1day ─────────────────────────────────────────────
+2026-04-29 08:12:58,280 ERROR    HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: SICK"}}}
+2026-04-29 08:12:58,384 ERROR    $SICK: possibly delisted; no timezone found
+2026-04-29 08:12:58,393 ERROR    
+1 Failed download:
+2026-04-29 08:12:58,393 ERROR    ['SICK']: possibly delisted; no timezone found
+2026-04-29 08:13:02,343 ERROR    $MIDZ: possibly delisted; no price data found  (1d 2020-05-02 -> 2026-04-30)
+2026-04-29 08:13:02,348 ERROR    
+1 Failed download:
+2026-04-29 08:13:02,348 ERROR    ['MIDZ']: possibly delisted; no price data found  (1d 2020-05-02 -> 2026-04-30)
+2026-04-29 08:13:13,926 ERROR    $ACLX: possibly delisted; no price data found  (1d 2026-04-29 -> 2026-04-30)
+2026-04-29 08:13:13,931 ERROR    
+1 Failed download:
+2026-04-29 08:13:13,931 ERROR    ['ACLX']: possibly delisted; no price data found  (1d 2026-04-29 -> 2026-04-30)
+2026-04-29 08:14:42,919 ERROR    $DAWN: possibly delisted; no price data found  (1d 2026-04-25 -> 2026-04-30)
+2026-04-29 08:14:42,928 ERROR    
+1 Failed download:
+2026-04-29 08:14:42,928 ERROR    ['DAWN']: possibly delisted; no price data found  (1d 2026-04-25 -> 2026-04-30)
+2026-04-29 08:15:18,908 ERROR    $FOLD: possibly delisted; no price data found  (1d 2026-04-28 -> 2026-04-30)
+2026-04-29 08:15:18,911 ERROR    
+1 Failed download:
+2026-04-29 08:15:18,911 ERROR    ['FOLD']: possibly delisted; no price data found  (1d 2026-04-28 -> 2026-04-30)
+2026-04-29 08:19:54,046 ERROR    $SMLL: possibly delisted; no price data found  (1d 2026-04-29 -> 2026-04-30)
+2026-04-29 08:19:54,052 ERROR    
+1 Failed download:
+2026-04-29 08:19:54,052 ERROR    ['SMLL']: possibly delisted; no price data found  (1d 2026-04-29 -> 2026-04-30)
+2026-04-29 08:19:56,364 INFO       → 1day: bootstrap=0  increment=0  current=1623  no_data=6  failed=0  rows=0
+2026-04-29 08:19:56,364 INFO     
+── 1week ─────────────────────────────────────────────
+2026-04-29 08:21:40,480 ERROR    HTTP Error 404: {"quoteSummary":{"result":null,"error":{"code":"Not Found","description":"Quote not found for symbol: SICK"}}}
+2026-04-29 08:21:40,538 ERROR    $SICK: possibly delisted; no timezone found
+2026-04-29 08:21:40,543 ERROR    
+1 Failed download:
+2026-04-29 08:21:40,543 ERROR    ['SICK']: possibly delisted; no timezone found
+2026-04-29 08:28:26,126 INFO       → 1week: bootstrap=0  increment=0  current=1628  no_data=1  failed=0  rows=0
+2026-04-29 08:28:26,126 INFO     
+── 1month ─────────────────────────────────────────────
+2026-04-29 08:30:13,117 ERROR    $SICK: possibly delisted; no timezone found
+2026-04-29 08:30:13,126 ERROR    
+1 Failed download:
+2026-04-29 08:30:13,126 ERROR    ['SICK']: possibly delisted; no timezone found
+2026-04-29 08:37:04,402 INFO       → 1month: bootstrap=0  increment=0  current=1628  no_data=1  failed=0  rows=0
+2026-04-29 08:37:04,402 INFO     
+======================================================================
+2026-04-29 08:37:04,402 INFO     YF DAILY UPDATE COMPLETE
+2026-04-29 08:37:04,402 INFO     Total rows added : 0
+2026-04-29 08:37:04,403 INFO     Bootstrapped     : 0 ticker-timeframes
+2026-04-29 08:37:04,403 INFO     Failed inserts   : 0
+2026-04-29 08:37:04,403 INFO     Elapsed          : 1582.3s (26.4m)
+2026-04-29 08:37:04,403 INFO     ======================================================================

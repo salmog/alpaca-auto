@@ -1,0 +1,19 @@
+[Unit]
+Description=Alpaca Daily Data Update Timer
+Requires=alpaca-update.service
+
+[Timer]
+# Run daily at 08:00 UTC (market open)
+OnCalendar=*-*-* 08:00:00
+# Also run daily at 20:00 UTC (after market close)
+OnCalendar=*-*-* 20:00:00
+
+# Run 5 minutes after boot if the timer missed it
+Persistent=true
+OnBootSec=5min
+
+# Randomize start by ±30 seconds to avoid thundering herd
+RandomizedDelaySec=30
+
+[Install]
+WantedBy=timers.target

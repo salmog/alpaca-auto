@@ -1,0 +1,11 @@
+[Unit]
+Description=Run yFinance update every 4 hours (auto-bootstraps missing tickers)
+Requires=yf-daily.service
+
+[Timer]
+OnCalendar=*-*-* 00,04,08,12,16,20:00:00 UTC
+Persistent=true
+Unit=yf-daily.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,48 @@
+2026-04-27 11:02:54,559 - __main__ - INFO - ======================================================================
+2026-04-27 11:02:54,559 - __main__ - INFO - HEALTH CHECK & MONITORING
+2026-04-27 11:02:54,559 - __main__ - INFO - ======================================================================
+2026-04-27 11:02:54,559 - __main__ - INFO - Checking database connectivity...
+2026-04-27 11:02:54,618 - __main__ - INFO - ✓ Database is accessible
+2026-04-27 11:02:54,619 - __main__ - INFO - Checking data freshness (max age: 24 hours)...
+2026-04-27 11:02:54,640 - __main__ - INFO - ✓ Fresh symbols: 0, Stale: 0
+2026-04-27 11:02:54,641 - __main__ - INFO - Collecting ingestion metrics...
+2026-04-27 11:02:54,654 - __main__ - INFO - ✓ Ingestion metrics:
+2026-04-27 11:02:54,654 - __main__ - INFO -     1 hour: 0 rows
+2026-04-27 11:02:54,654 - __main__ - INFO -     6 hours: 0 rows
+2026-04-27 11:02:54,654 - __main__ - INFO -     24 hours: 0 rows
+2026-04-27 11:02:54,655 - __main__ - INFO - Checking log file for errors in past 60 minutes...
+2026-04-27 11:02:54,655 - __main__ - WARNING - Log file not found: /root/alpaca_ingest/daily_update.log
+2026-04-27 11:02:54,655 - __main__ - INFO - 
+======================================================================
+2026-04-27 11:02:54,655 - __main__ - INFO - OVERALL STATUS: WARNING
+2026-04-27 11:02:54,655 - __main__ - INFO - ======================================================================
+2026-04-27 11:02:54,655 - __main__ - INFO - Connectivity: HEALTHY
+2026-04-27 11:02:54,656 - __main__ - INFO - Data Freshness: HEALTHY
+2026-04-27 11:02:54,656 - __main__ - INFO - Ingestion Metrics: WARNING
+2026-04-27 11:02:54,656 - __main__ - INFO - Log Errors: WARNING
+2026-04-27 11:02:54,656 - __main__ - INFO - ✓ Metrics snapshot saved to /root/alpaca_ingest/metrics/health_check.json
+2026-04-27 11:02:54,656 - __main__ - INFO - ======================================================================
+2026-04-27 11:13:35,805 - __main__ - INFO - ======================================================================
+2026-04-27 11:13:35,805 - __main__ - INFO - HEALTH CHECK & MONITORING
+2026-04-27 11:13:35,806 - __main__ - INFO - ======================================================================
+2026-04-27 11:13:35,806 - __main__ - INFO - Checking database connectivity...
+2026-04-27 11:13:35,865 - __main__ - INFO - ✓ Database is accessible
+2026-04-27 11:13:35,865 - __main__ - INFO - Checking data freshness (max age: 24 hours)...
+2026-04-27 11:13:35,878 - __main__ - INFO - ✓ Fresh symbols: 0, Stale: 0
+2026-04-27 11:13:35,878 - __main__ - INFO - Collecting ingestion metrics...
+2026-04-27 11:13:35,888 - __main__ - INFO - ✓ Ingestion metrics:
+2026-04-27 11:13:35,888 - __main__ - INFO -     1 hour: 0 rows
+2026-04-27 11:13:35,888 - __main__ - INFO -     6 hours: 0 rows
+2026-04-27 11:13:35,888 - __main__ - INFO -     24 hours: 0 rows
+2026-04-27 11:13:35,889 - __main__ - INFO - Checking log file for errors in past 60 minutes...
+2026-04-27 11:13:35,889 - __main__ - WARNING - Log file not found: /root/alpaca_ingest/daily_update.log
+2026-04-27 11:13:35,889 - __main__ - INFO - 
+======================================================================
+2026-04-27 11:13:35,889 - __main__ - INFO - OVERALL STATUS: WARNING
+2026-04-27 11:13:35,889 - __main__ - INFO - ======================================================================
+2026-04-27 11:13:35,889 - __main__ - INFO - Connectivity: HEALTHY
+2026-04-27 11:13:35,889 - __main__ - INFO - Data Freshness: HEALTHY
+2026-04-27 11:13:35,889 - __main__ - INFO - Ingestion Metrics: WARNING
+2026-04-27 11:13:35,889 - __main__ - INFO - Log Errors: WARNING
+2026-04-27 11:13:35,890 - __main__ - INFO - ✓ Metrics snapshot saved to /root/alpaca_ingest/metrics/health_check.json
+2026-04-27 11:13:35,890 - __main__ - INFO - ======================================================================

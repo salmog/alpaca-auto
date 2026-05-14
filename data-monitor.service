@@ -1,0 +1,17 @@
+[Unit]
+Description=Alpaca Data Pipeline Health Monitor
+After=network-online.target postgresql.service alpaca-ingest.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/root/alpaca_ingest
+ExecStart=/root/alpaca_ingest/venv/bin/python3 /root/alpaca_ingest/data_monitor.py
+Restart=always
+RestartSec=30
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=data-monitor
+
+[Install]
+WantedBy=multi-user.target

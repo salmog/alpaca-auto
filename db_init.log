@@ -1,0 +1,315 @@
+2026-04-26 19:18:38,760 - __main__ - INFO - ======================================================================
+2026-04-26 19:18:38,760 - __main__ - INFO - DATABASE INITIALIZATION & SCHEMA VALIDATION
+2026-04-26 19:18:38,761 - __main__ - INFO - ======================================================================
+2026-04-26 19:18:38,803 - __main__ - INFO - Connecting to postgresql://postgres@localhost:5432/alpaca_data...
+2026-04-26 19:18:38,815 - __main__ - CRITICAL - FATAL ERROR: (psycopg2.OperationalError) connection to server at "localhost" (::1), port 5432 failed: fe_sendauth: no password supplied
+
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+Traceback (most recent call last):
+  File "/root/alpaca_ingest/venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 143, in __init__
+    self._dbapi_connection = engine.raw_connection()
+                             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/alpaca_ingest/venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 3317, in raw_connection
+    return self.pool.connect()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/root/alpaca_ingest/venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 448, in connect
+    return _ConnectionFairy._checkout(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/alpaca_ingest/venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 1272, in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/alpaca_ingest/venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 712, in checkout
+    rec = pool._do_get()
+          ^^^^^^^^^^^^^^
+  File "/root/alpaca_ingest/venv/lib/python3.12/site-packages/sqlalchemy/pool/impl.py", line 306, in _do_get
+    return self._create_connection()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/alpaca_ingest/venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 389, in _create_connection
+    return _ConnectionRecord(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/alpaca_ingest/venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 674, in __init__
+    self.__connect()
+  File "/root/alpaca_ingest/venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 900, in __connect
+    with util.safe_reraise():
+  File "/root/alpaca_ingest/venv/lib/python3.12/site-packages/sqlalchemy/util/langhelpers.py", line 121, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "/root/alpaca_ingest/venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 896, in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/alpaca_ingest/venv/lib/python3.12/site-packages/sqlalchemy/engine/create.py", line 667, in connect
+    return dialect.connect(*cargs_tup, **cparams)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/alpaca_ingest/venv/lib/python3.12/site-packages/sqlalchemy/engine/default.py", line 630, in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/alpaca_ingest/venv/lib/python3.12/site-packages/psycopg2/__init__.py", line 122, in connect
+    conn = _connect(dsn, connection_factory=connection_factory, **kwasync)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.OperationalError: connection to server at "localhost" (::1), port 5432 failed: fe_sendauth: no password supplied
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/root/alpaca_ingest/db_init.py", line 238, in main
+    with engine.connect() as conn:
+         ^^^^^^^^^^^^^^^^
+  File "/root/alpaca_ingest/venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 3293, in connect
+    return self._connection_cls(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/alpaca_ingest/venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 145, in __init__
+    Connection._handle_dbapi_exception_noconnection(
+  File "/root/alpaca_ingest/venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 2448, in _handle_dbapi_exception_noconnection
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "/root/alpaca_ingest/venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 143, in __init__
+    self._dbapi_connection = engine.raw_connection()
+                             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/alpaca_ingest/venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 3317, in raw_connection
+    return self.pool.connect()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/root/alpaca_ingest/venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 448, in connect
+    return _ConnectionFairy._checkout(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/alpaca_ingest/venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 1272, in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/alpaca_ingest/venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 712, in checkout
+    rec = pool._do_get()
+          ^^^^^^^^^^^^^^
+  File "/root/alpaca_ingest/venv/lib/python3.12/site-packages/sqlalchemy/pool/impl.py", line 306, in _do_get
+    return self._create_connection()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/alpaca_ingest/venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 389, in _create_connection
+    return _ConnectionRecord(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/alpaca_ingest/venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 674, in __init__
+    self.__connect()
+  File "/root/alpaca_ingest/venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 900, in __connect
+    with util.safe_reraise():
+  File "/root/alpaca_ingest/venv/lib/python3.12/site-packages/sqlalchemy/util/langhelpers.py", line 121, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "/root/alpaca_ingest/venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 896, in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/alpaca_ingest/venv/lib/python3.12/site-packages/sqlalchemy/engine/create.py", line 667, in connect
+    return dialect.connect(*cargs_tup, **cparams)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/alpaca_ingest/venv/lib/python3.12/site-packages/sqlalchemy/engine/default.py", line 630, in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/alpaca_ingest/venv/lib/python3.12/site-packages/psycopg2/__init__.py", line 122, in connect
+    conn = _connect(dsn, connection_factory=connection_factory, **kwasync)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlalchemy.exc.OperationalError: (psycopg2.OperationalError) connection to server at "localhost" (::1), port 5432 failed: fe_sendauth: no password supplied
+
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-04-26 19:20:00,415 - __main__ - INFO - ======================================================================
+2026-04-26 19:20:00,416 - __main__ - INFO - DATABASE INITIALIZATION & SCHEMA VALIDATION
+2026-04-26 19:20:00,416 - __main__ - INFO - ======================================================================
+2026-04-26 19:20:00,464 - __main__ - INFO - Connecting to postgresql://postgres@127.0.0.1:5432/alpaca_data...
+2026-04-26 19:20:00,479 - __main__ - CRITICAL - FATAL ERROR: (psycopg2.OperationalError) connection to server at "127.0.0.1", port 5432 failed: fe_sendauth: no password supplied
+
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+Traceback (most recent call last):
+  File "/root/alpaca_ingest/venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 143, in __init__
+    self._dbapi_connection = engine.raw_connection()
+                             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/alpaca_ingest/venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 3317, in raw_connection
+    return self.pool.connect()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/root/alpaca_ingest/venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 448, in connect
+    return _ConnectionFairy._checkout(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/alpaca_ingest/venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 1272, in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/alpaca_ingest/venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 712, in checkout
+    rec = pool._do_get()
+          ^^^^^^^^^^^^^^
+  File "/root/alpaca_ingest/venv/lib/python3.12/site-packages/sqlalchemy/pool/impl.py", line 306, in _do_get
+    return self._create_connection()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/alpaca_ingest/venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 389, in _create_connection
+    return _ConnectionRecord(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/alpaca_ingest/venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 674, in __init__
+    self.__connect()
+  File "/root/alpaca_ingest/venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 900, in __connect
+    with util.safe_reraise():
+  File "/root/alpaca_ingest/venv/lib/python3.12/site-packages/sqlalchemy/util/langhelpers.py", line 121, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "/root/alpaca_ingest/venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 896, in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/alpaca_ingest/venv/lib/python3.12/site-packages/sqlalchemy/engine/create.py", line 667, in connect
+    return dialect.connect(*cargs_tup, **cparams)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/alpaca_ingest/venv/lib/python3.12/site-packages/sqlalchemy/engine/default.py", line 630, in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/alpaca_ingest/venv/lib/python3.12/site-packages/psycopg2/__init__.py", line 122, in connect
+    conn = _connect(dsn, connection_factory=connection_factory, **kwasync)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+psycopg2.OperationalError: connection to server at "127.0.0.1", port 5432 failed: fe_sendauth: no password supplied
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/root/alpaca_ingest/db_init.py", line 238, in main
+    with engine.connect() as conn:
+         ^^^^^^^^^^^^^^^^
+  File "/root/alpaca_ingest/venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 3293, in connect
+    return self._connection_cls(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/alpaca_ingest/venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 145, in __init__
+    Connection._handle_dbapi_exception_noconnection(
+  File "/root/alpaca_ingest/venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 2448, in _handle_dbapi_exception_noconnection
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "/root/alpaca_ingest/venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 143, in __init__
+    self._dbapi_connection = engine.raw_connection()
+                             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/alpaca_ingest/venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 3317, in raw_connection
+    return self.pool.connect()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/root/alpaca_ingest/venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 448, in connect
+    return _ConnectionFairy._checkout(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/alpaca_ingest/venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 1272, in _checkout
+    fairy = _ConnectionRecord.checkout(pool)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/alpaca_ingest/venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 712, in checkout
+    rec = pool._do_get()
+          ^^^^^^^^^^^^^^
+  File "/root/alpaca_ingest/venv/lib/python3.12/site-packages/sqlalchemy/pool/impl.py", line 306, in _do_get
+    return self._create_connection()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/alpaca_ingest/venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 389, in _create_connection
+    return _ConnectionRecord(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/alpaca_ingest/venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 674, in __init__
+    self.__connect()
+  File "/root/alpaca_ingest/venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 900, in __connect
+    with util.safe_reraise():
+  File "/root/alpaca_ingest/venv/lib/python3.12/site-packages/sqlalchemy/util/langhelpers.py", line 121, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "/root/alpaca_ingest/venv/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 896, in __connect
+    self.dbapi_connection = connection = pool._invoke_creator(self)
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/alpaca_ingest/venv/lib/python3.12/site-packages/sqlalchemy/engine/create.py", line 667, in connect
+    return dialect.connect(*cargs_tup, **cparams)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/alpaca_ingest/venv/lib/python3.12/site-packages/sqlalchemy/engine/default.py", line 630, in connect
+    return self.loaded_dbapi.connect(*cargs, **cparams)  # type: ignore[no-any-return]  # NOQA: E501
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/alpaca_ingest/venv/lib/python3.12/site-packages/psycopg2/__init__.py", line 122, in connect
+    conn = _connect(dsn, connection_factory=connection_factory, **kwasync)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlalchemy.exc.OperationalError: (psycopg2.OperationalError) connection to server at "127.0.0.1", port 5432 failed: fe_sendauth: no password supplied
+
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-04-26 19:20:20,509 - __main__ - INFO - ======================================================================
+2026-04-26 19:20:20,509 - __main__ - INFO - DATABASE INITIALIZATION & SCHEMA VALIDATION
+2026-04-26 19:20:20,509 - __main__ - INFO - ======================================================================
+2026-04-26 19:20:20,567 - __main__ - INFO - Connecting to postgresql://postgres@127.0.0.1:5432/alpaca_data...
+2026-04-26 19:20:20,591 - __main__ - INFO - ✓ Database connection successful
+2026-04-26 19:20:20,592 - __main__ - INFO - Checking TimescaleDB extension...
+2026-04-26 19:20:20,605 - __main__ - INFO - ✓ TimescaleDB extension is installed
+2026-04-26 19:20:20,605 - __main__ - INFO - Checking bars table...
+2026-04-26 19:20:20,622 - __main__ - INFO - ✓ bars table already exists
+2026-04-26 19:20:20,623 - __main__ - INFO - Checking indexes...
+2026-04-26 19:20:20,652 - __main__ - INFO - Creating composite index on (symbol, timestamp DESC)...
+2026-04-26 19:20:20,657 - __main__ - INFO - ✓ Composite index created
+2026-04-26 19:20:20,658 - __main__ - INFO - Verifying schema...
+2026-04-26 19:20:20,688 - __main__ - INFO - ✓ Schema verified. Columns: ['timestamp', 'symbol', 'open', 'high', 'low', 'close', 'volume', 'timeframe']
+2026-04-26 19:20:20,688 - __main__ - INFO - Collecting table statistics...
+2026-04-26 19:20:20,704 - __main__ - INFO - ✓ Table statistics:
+2026-04-26 19:20:20,704 - __main__ - INFO -     Total rows: 0
+2026-04-26 19:20:20,705 - __main__ - INFO -     Unique symbols: 0
+2026-04-26 19:20:20,705 - __main__ - INFO -     Date range: None to None
+2026-04-26 19:20:20,705 - __main__ - INFO - 
+======================================================================
+2026-04-26 19:20:20,705 - __main__ - INFO - INITIALIZATION COMPLETE ✓
+2026-04-26 19:20:20,705 - __main__ - INFO - ======================================================================
+2026-04-26 19:20:20,706 - __main__ - INFO - Ready to ingest data. Current table state:
+2026-04-26 19:20:20,706 - __main__ - INFO -   - Total rows: 0
+2026-04-26 19:20:20,706 - __main__ - INFO -   - Unique symbols: 0
+2026-04-26 19:20:20,706 - __main__ - INFO - ======================================================================
+2026-04-26 19:21:11,427 - __main__ - INFO - ======================================================================
+2026-04-26 19:21:11,427 - __main__ - INFO - DATABASE INITIALIZATION & SCHEMA VALIDATION
+2026-04-26 19:21:11,428 - __main__ - INFO - ======================================================================
+2026-04-26 19:21:11,482 - __main__ - INFO - Connecting to postgresql://postgres@127.0.0.1:5432/alpaca_data...
+2026-04-26 19:21:11,507 - __main__ - INFO - ✓ Database connection successful
+2026-04-26 19:21:11,507 - __main__ - INFO - Checking TimescaleDB extension...
+2026-04-26 19:21:11,523 - __main__ - INFO - ✓ TimescaleDB extension is installed
+2026-04-26 19:21:11,524 - __main__ - INFO - Checking bars table...
+2026-04-26 19:21:11,542 - __main__ - INFO - ✓ bars table already exists
+2026-04-26 19:21:11,543 - __main__ - INFO - Checking indexes...
+2026-04-26 19:21:11,574 - __main__ - INFO - ✓ Composite index (symbol, timestamp DESC) already exists
+2026-04-26 19:21:11,575 - __main__ - INFO - Verifying schema...
+2026-04-26 19:21:11,607 - __main__ - INFO - ✓ Schema verified. Columns: ['timestamp', 'symbol', 'open', 'high', 'low', 'close', 'volume', 'timeframe']
+2026-04-26 19:21:11,608 - __main__ - INFO - Collecting table statistics...
+2026-04-26 19:21:11,622 - __main__ - INFO - ✓ Table statistics:
+2026-04-26 19:21:11,622 - __main__ - INFO -     Total rows: 0
+2026-04-26 19:21:11,622 - __main__ - INFO -     Unique symbols: 0
+2026-04-26 19:21:11,623 - __main__ - INFO -     Date range: None to None
+2026-04-26 19:21:11,623 - __main__ - INFO - 
+======================================================================
+2026-04-26 19:21:11,623 - __main__ - INFO - INITIALIZATION COMPLETE ✓
+2026-04-26 19:21:11,623 - __main__ - INFO - ======================================================================
+2026-04-26 19:21:11,623 - __main__ - INFO - Ready to ingest data. Current table state:
+2026-04-26 19:21:11,624 - __main__ - INFO -   - Total rows: 0
+2026-04-26 19:21:11,624 - __main__ - INFO -   - Unique symbols: 0
+2026-04-26 19:21:11,624 - __main__ - INFO - ======================================================================
+2026-04-27 11:01:53,565 - __main__ - INFO - ======================================================================
+2026-04-27 11:01:53,566 - __main__ - INFO - DATABASE INITIALIZATION & SCHEMA VALIDATION
+2026-04-27 11:01:53,566 - __main__ - INFO - ======================================================================
+2026-04-27 11:01:53,638 - __main__ - INFO - Connecting to postgresql://postgres@127.0.0.1:5432/alpaca_data...
+2026-04-27 11:01:53,677 - __main__ - INFO - ✓ Database connection successful
+2026-04-27 11:01:53,678 - __main__ - INFO - Checking TimescaleDB extension...
+2026-04-27 11:01:53,691 - __main__ - INFO - ✓ TimescaleDB extension is installed
+2026-04-27 11:01:53,692 - __main__ - INFO - Checking bars table...
+2026-04-27 11:01:53,710 - __main__ - INFO - ✓ bars table already exists
+2026-04-27 11:01:53,711 - __main__ - INFO - Checking indexes...
+2026-04-27 11:01:53,743 - __main__ - INFO - ✓ Composite index (symbol, timestamp DESC) already exists
+2026-04-27 11:01:53,744 - __main__ - INFO - Verifying schema...
+2026-04-27 11:01:53,777 - __main__ - INFO - ✓ Schema verified. Columns: ['timestamp', 'symbol', 'open', 'high', 'low', 'close', 'volume', 'timeframe']
+2026-04-27 11:01:53,778 - __main__ - INFO - Collecting table statistics...
+2026-04-27 11:01:53,789 - __main__ - INFO - ✓ Table statistics:
+2026-04-27 11:01:53,789 - __main__ - INFO -     Total rows: 0
+2026-04-27 11:01:53,789 - __main__ - INFO -     Unique symbols: 0
+2026-04-27 11:01:53,789 - __main__ - INFO -     Date range: None to None
+2026-04-27 11:01:53,790 - __main__ - INFO - 
+======================================================================
+2026-04-27 11:01:53,790 - __main__ - INFO - INITIALIZATION COMPLETE ✓
+2026-04-27 11:01:53,790 - __main__ - INFO - ======================================================================
+2026-04-27 11:01:53,790 - __main__ - INFO - Ready to ingest data. Current table state:
+2026-04-27 11:01:53,790 - __main__ - INFO -   - Total rows: 0
+2026-04-27 11:01:53,790 - __main__ - INFO -   - Unique symbols: 0
+2026-04-27 11:01:53,790 - __main__ - INFO - ======================================================================
+2026-04-27 11:12:16,428 - __main__ - INFO - ======================================================================
+2026-04-27 11:12:16,428 - __main__ - INFO - DATABASE INITIALIZATION & SCHEMA VALIDATION
+2026-04-27 11:12:16,428 - __main__ - INFO - ======================================================================
+2026-04-27 11:12:16,484 - __main__ - INFO - Connecting to postgresql://postgres@127.0.0.1:5432/alpaca_data...
+2026-04-27 11:12:16,512 - __main__ - INFO - ✓ Database connection successful
+2026-04-27 11:12:16,512 - __main__ - INFO - Checking TimescaleDB extension...
+2026-04-27 11:12:16,527 - __main__ - INFO - ✓ TimescaleDB extension is installed
+2026-04-27 11:12:16,527 - __main__ - INFO - Checking bars table...
+2026-04-27 11:12:16,544 - __main__ - INFO - ✓ bars table already exists
+2026-04-27 11:12:16,545 - __main__ - INFO - Checking indexes...
+2026-04-27 11:12:16,573 - __main__ - INFO - ✓ Composite index (symbol, timestamp DESC) already exists
+2026-04-27 11:12:16,573 - __main__ - INFO - Verifying schema...
+2026-04-27 11:12:16,601 - __main__ - INFO - ✓ Schema verified. Columns: ['timestamp', 'symbol', 'open', 'high', 'low', 'close', 'volume', 'timeframe']
+2026-04-27 11:12:16,601 - __main__ - INFO - Collecting table statistics...
+2026-04-27 11:12:16,616 - __main__ - INFO - ✓ Table statistics:
+2026-04-27 11:12:16,616 - __main__ - INFO -     Total rows: 0
+2026-04-27 11:12:16,616 - __main__ - INFO -     Unique symbols: 0
+2026-04-27 11:12:16,616 - __main__ - INFO -     Date range: None to None
+2026-04-27 11:12:16,617 - __main__ - INFO - 
+======================================================================
+2026-04-27 11:12:16,617 - __main__ - INFO - INITIALIZATION COMPLETE ✓
+2026-04-27 11:12:16,617 - __main__ - INFO - ======================================================================
+2026-04-27 11:12:16,617 - __main__ - INFO - Ready to ingest data. Current table state:
+2026-04-27 11:12:16,617 - __main__ - INFO -   - Total rows: 0
+2026-04-27 11:12:16,617 - __main__ - INFO -   - Unique symbols: 0
+2026-04-27 11:12:16,617 - __main__ - INFO - ======================================================================

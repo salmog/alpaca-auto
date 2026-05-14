@@ -1,0 +1,99 @@
+2026-04-27 11:02:35,140 - __main__ - INFO - ======================================================================
+2026-04-27 11:02:35,141 - __main__ - INFO - DATA VALIDATION & QUALITY CHECKS
+2026-04-27 11:02:35,141 - __main__ - INFO - ======================================================================
+2026-04-27 11:02:35,225 - __main__ - INFO - ✓ Database connection successful
+
+2026-04-27 11:02:35,225 - __main__ - INFO - Checking for duplicate bars...
+2026-04-27 11:02:35,238 - __main__ - INFO - ✓ No duplicates found
+2026-04-27 11:02:35,239 - __main__ - INFO - Validating OHLC relationships...
+2026-04-27 11:02:35,250 - __main__ - INFO - ✓ All OHLC values are valid
+2026-04-27 11:02:35,250 - __main__ - INFO - Checking timestamp chronology per symbol...
+2026-04-27 11:02:35,264 - __main__ - INFO - ✓ Timestamps are in correct chronological order
+2026-04-27 11:02:35,265 - __main__ - INFO - Checking for data gaps (1m bars)...
+2026-04-27 11:02:35,279 - __main__ - INFO - ✓ No significant gaps detected
+2026-04-27 11:02:35,280 - __main__ - INFO - Checking for volume anomalies...
+2026-04-27 11:02:35,296 - __main__ - INFO - ✓ No volume anomalies detected
+2026-04-27 11:02:35,297 - __main__ - INFO - Generating data summary...
+2026-04-27 11:02:35,308 - __main__ - INFO - ✓ Data Summary:
+2026-04-27 11:02:35,308 - __main__ - INFO -     Total rows: 0
+2026-04-27 11:02:35,308 - __main__ - INFO -     Unique symbols: 0
+2026-04-27 11:02:35,308 - __main__ - INFO -     Date range: None to None
+2026-04-27 11:02:35,308 - __main__ - INFO -     Timeframe types: 0
+2026-04-27 11:02:35,308 - __main__ - INFO - 
+======================================================================
+2026-04-27 11:02:35,309 - __main__ - INFO - VALIDATION SUMMARY
+2026-04-27 11:02:35,309 - __main__ - INFO - ======================================================================
+2026-04-27 11:02:35,309 - __main__ - INFO - DUPLICATES: ✓ PASS
+2026-04-27 11:02:35,309 - __main__ - INFO - OHLC: ✓ PASS
+2026-04-27 11:02:35,310 - __main__ - INFO - CHRONOLOGY: ✓ PASS
+2026-04-27 11:02:35,311 - __main__ - INFO - GAPS: ✓ PASS
+2026-04-27 11:02:35,311 - __main__ - INFO - VOLUME: ✓ PASS
+2026-04-27 11:02:35,311 - __main__ - INFO - ======================================================================
+2026-04-27 11:02:35,311 - __main__ - INFO - Total issues found: 0
+2026-04-27 11:02:35,311 - __main__ - INFO - ======================================================================
+2026-04-27 11:12:54,728 - __main__ - INFO - ======================================================================
+2026-04-27 11:12:54,729 - __main__ - INFO - DATA VALIDATION & QUALITY CHECKS
+2026-04-27 11:12:54,729 - __main__ - INFO - ======================================================================
+2026-04-27 11:12:54,797 - __main__ - INFO - ✓ Database connection successful
+
+2026-04-27 11:12:54,797 - __main__ - INFO - Checking for duplicate bars...
+2026-04-27 11:12:54,808 - __main__ - INFO - ✓ No duplicates found
+2026-04-27 11:12:54,809 - __main__ - INFO - Validating OHLC relationships...
+2026-04-27 11:12:54,819 - __main__ - INFO - ✓ All OHLC values are valid
+2026-04-27 11:12:54,819 - __main__ - INFO - Checking timestamp chronology per symbol...
+2026-04-27 11:12:54,830 - __main__ - INFO - ✓ Timestamps are in correct chronological order
+2026-04-27 11:12:54,831 - __main__ - INFO - Checking for data gaps (1m bars)...
+2026-04-27 11:12:54,844 - __main__ - INFO - ✓ No significant gaps detected
+2026-04-27 11:12:54,844 - __main__ - INFO - Checking for volume anomalies...
+2026-04-27 11:12:54,856 - __main__ - INFO - ✓ No volume anomalies detected
+2026-04-27 11:12:54,857 - __main__ - INFO - Generating data summary...
+2026-04-27 11:12:54,867 - __main__ - INFO - ✓ Data Summary:
+2026-04-27 11:12:54,867 - __main__ - INFO -     Total rows: 0
+2026-04-27 11:12:54,867 - __main__ - INFO -     Unique symbols: 0
+2026-04-27 11:12:54,867 - __main__ - INFO -     Date range: None to None
+2026-04-27 11:12:54,868 - __main__ - INFO -     Timeframe types: 0
+2026-04-27 11:12:54,868 - __main__ - INFO - 
+======================================================================
+2026-04-27 11:12:54,868 - __main__ - INFO - VALIDATION SUMMARY
+2026-04-27 11:12:54,868 - __main__ - INFO - ======================================================================
+2026-04-27 11:12:54,868 - __main__ - INFO - DUPLICATES: ✓ PASS
+2026-04-27 11:12:54,868 - __main__ - INFO - OHLC: ✓ PASS
+2026-04-27 11:12:54,868 - __main__ - INFO - CHRONOLOGY: ✓ PASS
+2026-04-27 11:12:54,868 - __main__ - INFO - GAPS: ✓ PASS
+2026-04-27 11:12:54,869 - __main__ - INFO - VOLUME: ✓ PASS
+2026-04-27 11:12:54,869 - __main__ - INFO - ======================================================================
+2026-04-27 11:12:54,869 - __main__ - INFO - Total issues found: 0
+2026-04-27 11:12:54,869 - __main__ - INFO - ======================================================================
+2026-04-27 11:25:44,576 - __main__ - INFO - ======================================================================
+2026-04-27 11:25:44,576 - __main__ - INFO - DATA VALIDATION & QUALITY CHECKS
+2026-04-27 11:25:44,576 - __main__ - INFO - ======================================================================
+2026-04-27 11:25:44,660 - __main__ - INFO - ✓ Database connection successful
+
+2026-04-27 11:25:44,660 - __main__ - INFO - Checking for duplicate bars...
+2026-04-27 11:25:44,678 - __main__ - INFO - ✓ No duplicates found
+2026-04-27 11:25:44,678 - __main__ - INFO - Validating OHLC relationships...
+2026-04-27 11:25:44,693 - __main__ - INFO - ✓ All OHLC values are valid
+2026-04-27 11:25:44,693 - __main__ - INFO - Checking timestamp chronology per symbol...
+2026-04-27 11:25:44,707 - __main__ - INFO - ✓ Timestamps are in correct chronological order
+2026-04-27 11:25:44,707 - __main__ - INFO - Checking for data gaps (1m bars)...
+2026-04-27 11:25:44,719 - __main__ - INFO - ✓ No significant gaps detected
+2026-04-27 11:25:44,719 - __main__ - INFO - Checking for volume anomalies...
+2026-04-27 11:25:44,730 - __main__ - INFO - ✓ No volume anomalies detected
+2026-04-27 11:25:44,731 - __main__ - INFO - Generating data summary...
+2026-04-27 11:25:44,742 - __main__ - INFO - ✓ Data Summary:
+2026-04-27 11:25:44,742 - __main__ - INFO -     Total rows: 0
+2026-04-27 11:25:44,742 - __main__ - INFO -     Unique symbols: 0
+2026-04-27 11:25:44,742 - __main__ - INFO -     Date range: None to None
+2026-04-27 11:25:44,742 - __main__ - INFO -     Timeframe types: 0
+2026-04-27 11:25:44,742 - __main__ - INFO - 
+======================================================================
+2026-04-27 11:25:44,742 - __main__ - INFO - VALIDATION SUMMARY
+2026-04-27 11:25:44,742 - __main__ - INFO - ======================================================================
+2026-04-27 11:25:44,742 - __main__ - INFO - DUPLICATES: ✓ PASS
+2026-04-27 11:25:44,742 - __main__ - INFO - OHLC: ✓ PASS
+2026-04-27 11:25:44,742 - __main__ - INFO - CHRONOLOGY: ✓ PASS
+2026-04-27 11:25:44,743 - __main__ - INFO - GAPS: ✓ PASS
+2026-04-27 11:25:44,743 - __main__ - INFO - VOLUME: ✓ PASS
+2026-04-27 11:25:44,743 - __main__ - INFO - ======================================================================
+2026-04-27 11:25:44,743 - __main__ - INFO - Total issues found: 0
+2026-04-27 11:25:44,743 - __main__ - INFO - ======================================================================

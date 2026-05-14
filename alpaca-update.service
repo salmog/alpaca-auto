@@ -1,0 +1,30 @@
+[Unit]
+Description=Alpaca Daily Market Data Update
+Wants=alpaca-update.timer
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=root
+WorkingDirectory=/root/alpaca_ingest
+Environment="PATH=/root/alpaca_ingest/venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin"
+ExecStart=/root/alpaca_ingest/venv/bin/python /root/alpaca_ingest/daily_update.py
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=alpaca-update
+
+# Timeout and failure handling
+TimeoutStartSec=3600
+TimeoutStopSec=600
+Restart=on-failure
+RestartSec=60
+
+# Resource limits
+MemoryLimit=2G
+CPUQuota=50%
+
+[Install]
+WantedBy=multi-user.target
